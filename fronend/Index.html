@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blaze Department Store</title>
+    <link rel="stylesheet" href="add.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-fire"></i>
+                    <h1>Blaze Department Store</h1>
+                </div>
+                 
+                <nav class="nav">
+                    <button class="nav-btn active" data-view="products">Products</button>
+                    <button class="nav-btn" data-view="orders" id="orders-nav" style="display: none;">My Orders</button>
+                    <button class="nav-btn" data-view="support">Support</button>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search products..." id="search-input">
+                    </div>
+                    
+                    <button class="cart-btn" data-view="cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </button>
+                    
+                    <button class="profile-btn" data-view="profile" id="profile-btn">
+                        <i class="fas fa-user"></i>
+                        <span id="profile-text">Login</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Products View -->
+        <div id="products-view" class="view active">
+            <div class="container">
+                <div class="hero-section">
+                    <h2>Our Products</h2>
+                    <p>Discover our carefully curated collection of premium products</p>
+                </div>
+                
+                <div class="category-filter" id="category-filter">
+                    <button class="filter-btn active" data-category="All">All</button>
+                    <button class="filter-btn" data-category="Electronics">Electronics</button>
+                    <button class="filter-btn" data-category="Fashion">Fashion</button>
+                    <button class="filter-btn" data-category="Sports">Sports</button>
+                    <button class="filter-btn" data-category="Home & Kitchen">Home & Kitchen</button>
+                </div>
+                
+                <div class="products-grid" id="products-grid"></div>
+            </div>
+        </div>
+
+        <!-- Profile View -->
+        <div id="profile-view" class="view">
+            <div class="profile-container">
+                <div class="profile-card" id="login-card">
+                    <div class="profile-header">
+                        <i class="fas fa-user"></i>
+                        <h2 id="auth-title">Welcome Back!</h2>
+                        <p id="auth-subtitle">Sign in to your account</p>
+                    </div>
+                    
+                    <form id="auth-form">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="email" placeholder="Enter email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="password" placeholder="Enter password" required>
+                        </div>
+                        <div class="form-group" id="register-fields" style="display: none;">
+                            <label>Full Name</label>
+                            <input type="text" id="fullname" placeholder="Enter full name" required>
+                            <label>Phone</label>
+                            <input type="tel" id="phone" placeholder="Enter phone number" required>
+                            <label>Address</label>
+                            <textarea id="address" rows="3" placeholder="Enter address" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" id="auth-submit">Sign In</button>
+                    </form>
+                    
+                    <div class="auth-switch">
+                        <button id="auth-toggle">Don't have an account? Sign up</button>
+                    </div>
+                </div>
+
+                <div class="profile-details" id="profile-details" style="display: none;">
+                    <div class="profile-banner">
+                        <div class="profile-info">
+                            <i class="fas fa-user"></i>
+                            <div>
+                                <h1>My Profile</h1>
+                                <p>Manage your account information</p>
+                            </div>
+                        </div>
+                        <button class="btn-secondary" id="logout-btn">Logout</button>
+                    </div>
+                    
+                    <div class="profile-content">
+                        <div class="profile-section">
+                            <div class="section-header">
+                                <h2>Account Details</h2>
+                                <button class="btn-primary" id="edit-profile-btn">
+                                    <i class="fas fa-edit"></i> Edit Profile
+                                </button>
+                            </div>
+                            
+                            <div class="profile-fields" id="profile-fields">
+                                <div class="field-group">
+                                    <i class="fas fa-user"></i>
+                                    <div>
+                                        <label>Full Name</label>
+                                        <span id="display-name"></span>
+                                        <input type="text" id="edit-name" style="display: none;">
+                                    </div>
+                                </div>
+                                <div class="field-group">
+                                    <i class="fas fa-envelope"></i>
+                                    <div>
+                                        <label>Email</label>
+                                        <span id="display-email"></span>
+                                        <input type="email" id="edit-email" style="display: none;">
+                                    </div>
+                                </div>
+                                <div class="field-group">
+                                    <i class="fas fa-phone"></i>
+                                    <div>
+                                        <label>Phone</label>
+                                        <span id="display-phone"></span>
+                                        <input type="tel" id="edit-phone" style="display: none;">
+                                    </div>
+                                </div>
+                                <div class="field-group">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>
+                                        <label>Address</label>
+                                        <span id="display-address"></span>
+                                        <textarea id="edit-address" style="display: none;" rows="3"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="edit-actions" id="edit-actions" style="display: none;">
+                                <button class="btn-secondary" id="cancel-edit">Cancel</button>
+                                <button class="btn-primary" id="save-profile">Save Changes</button>
+                            </div>
+                        </div>
+                        
+                        <div class="account-summary">
+                            <h3>Account Summary</h3>
+                            <div class="summary-item">
+                                <span>Member Since</span>
+                                <span>January 2022</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Total Orders</span>
+                                <span>0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Loyalty Points</span>
+                                <span class="highlight">0 pts</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Account Status</span>
+                                <span class="status-active">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart View -->
+        <div id="cart-view" class="view">
+            <div class="container">
+                <div class="cart-container">
+                    <div id="empty-cart" class="empty-state">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h2>Your Cart is Empty</h2>
+                        <p>Add some products to get started!</p>
+                        <button class="btn-primary" data-view="products">Continue Shopping</button>
+                    </div>
+                    
+                    <div id="cart-content" style="display: none;">
+                        <h1>Shopping Cart</h1>
+                        <div id="cart-items"></div>
+                        
+                        <div class="cart-summary">
+                            <div class="summary-details">
+                                <div class="summary-row">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal">₹0.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Tax (4%):</span>
+                                    <span id="tax">₹0.00</span>
+                                </div>
+                                <div class="summary-row total">
+                                    <span>Total:</span>
+                                    <span id="total">₹0.00</span>
+                                </div>
+                            </div>
+                            
+                            <div class="cart-actions">
+                                <button class="btn-secondary" data-view="products">Continue Shopping</button>
+                                <button class="btn-primary" id="checkout-btn">Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders View -->
+        <div id="orders-view" class="view">
+            <div class="container">
+                <div class="page-header">
+                    <h1>My Orders</h1>
+                    <p>Track and manage your orders</p>
+                </div>
+                
+                <div id="orders-list"></div>
+                
+                <div id="no-orders" class="empty-state">
+                    <i class="fas fa-box"></i>
+                    <h2>No Orders Yet</h2>
+                    <p>Start shopping to see your orders here!</p>
+                    <button class="btn-primary" data-view="products">Start Shopping</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Code Payment View -->
+        <div id="qr-payment-view" class="view">
+            <div class="qr-payment-container">
+                <div class="qr-payment-header">
+                    <h1>Complete Your Payment</h1>
+                    <p>Scan the QR code or choose your preferred UPI app</p>
+                </div>
+
+                <div class="qr-payment-content">
+                    <div class="qr-payment-section">
+                        <div class="payment-amount-display">
+                            <h2>Amount to Pay</h2>
+                            <div class="amount">₹0.00</div>
+                            <div class="amount-small">Including taxes and discounts</div>
+                        </div>
+
+                        <div class="qr-code-section">
+                            <h3>Scan QR Code</h3>
+                            <div class="qr-code-container">
+                                <img id="payment-qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=sample" alt="Payment QR Code">
+                                <p>Scan with any UPI app</p>
+                            </div>
+                        </div>
+
+                        <div class="upi-apps-section">
+                            <h3>Or Choose Your UPI App</h3>
+                            <div class="upi-apps-grid">
+                                <button class="upi-app-btn" onclick="openUPIApp('Google Pay')">
+                                    <div class="upi-app-icon gpay">G</div>
+                                    <span>Google Pay</span>
+                                </button>
+                                <button class="upi-app-btn" onclick="openUPIApp('PhonePe')">
+                                    <div class="upi-app-icon phonepe">₹</div>
+                                    <span>PhonePe</span>
+                                </button>
+                                <button class="upi-app-btn" onclick="openUPIApp('Paytm')">
+                                    <div class="upi-app-icon paytm">P</div>
+                                    <span>Paytm</span>
+                                </button>
+                                <button class="upi-app-btn" onclick="openUPIApp('BHIM')">
+                                    <div class="upi-app-icon bhim">B</div>
+                                    <span>BHIM</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="payment-actions">
+                            <button id="payment-complete-btn" class="btn-primary" onclick="handleQRPaymentComplete()" style="display: none;">
+                                <i class="fas fa-check-circle"></i> I have completed the payment
+                            </button>
+                            <button class="btn-secondary" onclick="cancelQRPayment()">
+                                <i class="fas fa-arrow-left"></i> Back to Payment Options
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="qr-order-summary">
+                        <h3>Order Summary</h3>
+                        <div id="qr-order-items" class="qr-order-items">
+                            <!-- Order items will be populated here -->
+                        </div>
+                        <div class="qr-payment-note">
+                            <i class="fas fa-info-circle"></i>
+                            <p>Complete the payment using any UPI app and click "I have completed the payment" to confirm your order.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Support View -->
+        <div id="support-view" class="view">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Customer Support</h1>
+                    <p>We're here to help you with any questions or concerns</p>
+                </div>
+                
+                <div class="support-tabs">
+                    <button class="tab-btn active" data-tab="contact">Contact Us</button>
+                    <button class="tab-btn" data-tab="tickets">My Tickets</button>
+                </div>
+                
+                <div class="support-content">
+                    <div id="contact-tab" class="tab-content active">
+                        <div class="support-grid">
+                            <div class="contact-info">
+                                <h2>Get in Touch</h2>
+                                <div class="contact-methods">
+                                    <div class="contact-method">
+                                        <i class="fas fa-phone"></i>
+                                        <div>
+                                            <h3>Phone Support</h3>
+                                            <p>+1 (800) 123-BLAZE</p>
+                                            <small>Monday - Friday: 9:00 AM - 8:00 PM</small>
+                                        </div>
+                                    </div>
+                                    <div class="contact-method">
+                                        <i class="fas fa-envelope"></i>
+                                        <div>
+                                            <h3>Email Support</h3>
+                                            <p>support@blazestore.com</p>
+                                            <small>Response within 24 hours</small>
+                                        </div>
+                                    </div>
+                                    <div class="contact-method">
+                                        <i class="fas fa-comments"></i>
+                                        <div>
+                                            <h3>Live Chat</h3>
+                                            <p>Available on our website</p>
+                                            <small>Average response time: 2 minutes</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="ticket-form">
+                                <h2>Submit a Support Ticket</h2>
+                                <form id="support-form">
+                                    <div class="form-group">
+                                        <label>Subject</label>
+                                        <input type="text" id="ticket-subject" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Priority</label>
+                                        <select id="ticket-priority">
+                                            <option value="low">Low</option>
+                                            <option value="medium" selected>Medium</option>
+                                            <option value="high">High</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Message</label>
+                                        <textarea id="ticket-message" rows="6" required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn-primary">
+                                        <i class="fas fa-paper-plane"></i> Submit Ticket
+                                    </button>
+                                </form>
+                                
+                                <div id="ticket-success" class="success-message" style="display: none;">
+                                    <i class="fas fa-check-circle"></i>
+                                    <h3>Ticket Submitted!</h3>
+                                    <p>We've received your support request and will respond within 24 hours.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="tickets-tab" class="tab-content">
+                        <div id="tickets-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+
+   <!-- Product Modal -->
+<div id="product-modal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+
+        <div class="modal-body">
+            <img id="modal-image" src="" alt="">
+
+            <div class="modal-info">
+                <h3 id="modal-title"></h3>
+                <p id="modal-category"></p>
+                <p id="modal-description"></p>
+                <p id="modal-stock"></p>
+
+                <div class="modal-footer">
+                    <span id="modal-price"></span>
+
+                    <button class="btn-primary" id="modal-add-to-cart">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+
+                    <button class="btn-primary" id="checkout-btn">
+                        Proceed to Payment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Payment Method View -->
+<div id="payment-view" class="view">
+    <div class="container">
+        <div class="payment-container">
+
+            <div class="payment-header">
+                <h1>Choose Payment Method</h1>
+                <p>Select your preferred payment option</p>
+            </div>
+
+            <div class="payment-content">
+
+                <!-- Payment Methods -->
+                <div class="payment-methods">
+
+                    <!-- Online -->
+                    <div class="payment-method" data-method="online">
+                        <label>
+                            <input type="radio" name="payment" value="online">
+                            <i class="fas fa-credit-card"></i> Online Payment
+                        </label>
+                        <p>UPI / Card / Wallet</p>
+                    </div>
+
+                    <!-- COD -->
+                    <div class="payment-method" data-method="cod">
+                        <label>
+                            <input type="radio" name="payment" value="cod">
+                            <i class="fas fa-money-bill-wave"></i> Cash on Delivery
+                        </label>
+                        <p>Pay at your doorstep</p>
+                    </div>
+
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary-payment">
+                    <h3>Order Summary</h3>
+
+                    <!-- PRODUCTS WILL COME HERE -->
+                    <div id="payment-order-items"></div>
+
+                    <div class="payment-totals">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span id="payment-subtotal">₹0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Tax (4%):</span>
+                            <span id="payment-tax">₹0.00</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Delivery:</span>
+                            <span id="payment-delivery">₹0.00</span>
+                        </div>
+                        <div class="total-row final-total">
+                            <strong>Total:</strong>
+                            <strong id="payment-total">₹0.00</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="payment-actions">
+                    <button class="btn-secondary" data-view="cart">
+                        Back to Cart
+                    </button>
+
+                    <button class="btn-primary" id="continue-payment-btn" disabled>
+                        Continue to Confirmation
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Order Confirmation View -->
+    <div id="confirmation-view" class="view">
+        <div class="container">
+            <div class="confirmation-container">
+                <div class="confirmation-header">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h1>Order Confirmation</h1>
+                    <p>Review your order details before confirming</p>
+                </div>
+                
+                <div class="confirmation-content">
+                    <div class="confirmation-details">
+                        <div class="confirmation-section">
+                            <h3><i class="fas fa-user"></i> Customer Information</h3>
+                            <div id="customer-info">
+                                <p><strong>Name:</strong> <span id="confirm-name"></span></p>
+                                <p><strong>Email:</strong> <span id="confirm-email"></span></p>
+                                <p><strong>Phone:</strong> <span id="confirm-phone"></span></p>
+                                <p><strong>Address:</strong> <span id="confirm-address"></span></p>
+                            </div>
+                        </div>
+                        
+                        <div class="confirmation-section">
+                            <h3><i class="fas fa-credit-card"></i> Payment Method</h3>
+                            <div id="payment-method-info">
+                                <div class="selected-payment">
+                                    <i id="payment-icon"></i>
+                                    <span id="payment-method-text"></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="confirmation-section">
+                            <h3><i class="fas fa-box"></i> Order Items</h3>
+                            <div id="confirmation-items"></div>
+                        </div>
+                        
+                        <div class="confirmation-section">
+                            <h3><i class="fas fa-calculator"></i> Order Total</h3>
+                            <div class="confirmation-totals">
+                                <div class="total-row">
+                                    <span>Subtotal:</span>
+                                    <span id="confirm-subtotal">₹0.00</span>
+                                </div>
+                                <div class="total-row">
+                                    <span>Tax (4%):</span>
+                                    <span id="confirm-tax">₹0.00</span>
+                                </div>
+                                <div class="total-row">
+                                    <span>Delivery:</span>
+                                    <span id="confirm-delivery">₹0.00</span>
+                                </div>
+                                <div class="total-row final-total">
+                                    <span>Total Amount:</span>
+                                    <span id="confirm-total">₹0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="confirmation-actions">
+                        <button class="btn-secondary" id="back-to-payment-btn">Back to Payment</button>
+                        <button class="btn-primary" id="confirm-order-btn">
+                            <i class="fas fa-check"></i>
+                            Confirm Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <footer class="social-footer">
+    <div class="social-container">
+      <div class="brand">
+        <span class="site-name">Blaze Department Store</span>
+      </div>
+
+      <div class="social-links" aria-label="Social links">
+        <!-- Each button uses an inline SVG so no external icons required -->
+        <a class="social-btn" href="https://www.linkedin.com/in/jeevaprasanth-s-847924263?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" data-share="linkedin" aria-label="Share on LinkedIn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11.02 0zM3 8.98h4v12H3zM9 8.98h3.8v1.6h.1c.5-.9 1.8-1.8 3.7-1.8 4 0 4.7 2.6 4.7 6v7.2h-4v-6.4c0-1.5-.03-3.4-2.1-3.4-2.1 0-2.4 1.6-2.4 3.3v6.5H9z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a class="social-btn" href="https://www.instagram.com/blaze_department_store?igsh=dzJzYnFyNndreG9j" aria-label="Visit Instagram" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.9.2 2.4.4.6.2 1 .4 1.4.8.4.4.6.8.8 1.4.2.5.3 1.2.4 2.4.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.9-.4 2.4-.2.6-.4 1-.8 1.4-.4.4-.8.6-1.4.8-.5.2-1.2.3-2.4.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.9-.2-2.4-.4-.6-.2-1-.4-1.4-.8-.4-.4-.6-.8-.8-1.4-.2-.5-.3-1.2-.4-2.4-.1-1.2-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.9.4-2.4.2-.6.4-1 .8-1.4.4-.4.8-.6 1.4-.8.5-.2 1.2-.3 2.4-.4 1.2-.1 1.6-.1 4.8-.1M12 0C8.7 0 8.3 0 7.1.1 5.9.1 4.9.3 4.1.6c-.9.3-1.6.7-2.3 1.4C1.1 2.7.7 3.4.4 4.3c-.3.8-.5 1.8-.5 3C0 8.5 0 8.9 0 12s0 3.5.1 4.7c.1 1.2.3 2.2.6 3 .3.9.7 1.6 1.4 2.3.7.7 1.4 1.1 2.3 1.4.8.3 1.8.5 3 .6 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.2-.1 2.2-.3 3-.6.9-.3 1.6-.7 2.3-1.4.7-.7 1.1-1.4 1.4-2.3.3-.8.5-1.8.6-3 .1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.2-.3-2.2-.6-3-.3-.9-.7-1.6-1.4-2.3-.7-.7-1.4-1.1-2.3-1.4-.8-.3-1.8-.5-3-.6C15.5 0 15.1 0 12 0zm0 5.8a6.2 6.2 0 100 12.4 6.2 6.2 0 000-12.4zm0 10.3a4.1 4.1 0 110-8.2 4.1 4.1 0 010 8.2zm6.4-11.5a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z"/>
+  </svg>
+  <span>Instagram</span>
+</a>
+
+
+        <a class="social-btn" href="https://wa.me/qr/7E2DHQHEB2N4N1 " data-share="whatsapp" aria-label="Share on WhatsApp" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0012 .2 11.9 11.9 0 003.5 3.5 11.9 11.9 0 00.2 12c0 2 0.5 3.9 1.4 5.6L.1 23l5.1-1.3A11.9 11.9 0 0012 23.8h.1c6.7 0 12-5.4 12-12V12c0-3.2-1.3-6.2-3.6-8.5zM12 21.1H12c-1.8 0-3.5-.5-5-1.4l-.4-.2-3 0.8 0.8-2.9-.2-.4C3 14.2 2.5 13 2.5 12A9.5 9.5 0 0112 2.5c5.2 0 9.5 4.3 9.5 9.5 0 5.2-4.3 9.6-9.5 9.6zM17 14.5c-.3-.1-1.8-.9-2-.9-.1 0-.2 0-.3.1-.2.1-.6.3-.9.3s-.6-.1-.9-.4c-.3-.3-.9-1-.9-1.4s0-.6.1-.7c.2-.1.2-.3.4-.5.2-.2.4-.5.5-.8.1-.2 0-.4-.1-.5L10.7 7c-.3-.3-.9-.3-1.2 0-.4.4-1 1.1-1 2 0 .9 0 1.9 1 3.4 1 1.5 2.7 3 5.6 3.7 2.9.7 3.8.4 4.4.3.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.1-1.3-.1-.2-.5-.3-.8-.4z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+
+        <button class="social-btn action" id="copyLink" aria-label="Copy page link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a3.5 3.5 0 013.5-3.5h3v-1h-3A4.5 4.5 0 003 12v6h1.5v-6zM21 8.5h-3v1h3a2.5 2.5 0 010 5H16v1h5a3.5 3.5 0 000-7zM8 10.5h8v-1H8v1z"/></svg>
+          <span>Copy link</span>
+        </button>
+
+        <button class="social-btn action" id="nativeShare" aria-label="Share natively">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7a3.3 3.3 0 000-1.39l7-4.11A2.99 2.99 0 1014 4a3 3 0 001.96 2.77l-7 4.12a3 3 0 100 4.22l7 4.12A3 3 0 1018 16.08z"/></svg>
+          <span>Share</span>
+        </button>
+      </div>
+    </div>
+
+    <small class="copyright">© <span id="year"></span> Blaze Dept. Store</small>
+  </footer>
+  
+    <script src="scripts.js"></script>
+    
+</body>
+</html>
